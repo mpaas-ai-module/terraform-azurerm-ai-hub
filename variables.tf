@@ -9,6 +9,10 @@ variable "location" {
 }
 
 variable "keyvault_name" {
+  # Optional so a caller passing key_vault_id can omit it; "" turns the
+  # plan-time lookup off (see the count on the data source).
+  default = ""
+
   type = string
 }
 
